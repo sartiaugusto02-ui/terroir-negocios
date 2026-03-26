@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terroir Negócios | Consultoria Especializada em Vinhos para o seu Negócio</title>
+    <meta name="description" content="Transforme o vinho em lucro real no seu negócio. Consultoria especializada para supermercados, bares, restaurantes, adegas e empórios.">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* ========== RESET & BASE ========== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --wine: #722F37;
+            --wine-dark: #4A1C22;
+            --wine-light: #8B3A42;
+            --gold: #C9A84C;
+            --gold-light: #D4B96A;
+            --cream: #FDF8F0;
+            --dark: #1A1A1A;
+            --gray: #6B6B6B;
+            --gray-light: #F5F0EB;
+            --white: #FFFFFF;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Raleway', sans-serif;
+            color: var(--dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+            background-color: var(--cream);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            line-height: 1.3;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: all 0.4s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 12px 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: var(--white);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--gold);
+            font-weight: 400;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: rgba(255,255,255,0.85);
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--gold) !important;
+            color: var(--dark) !important;
+            padding: 10px 24px;
+            border-radius: 4px;
+            font-weight: 600 !important;
+            transition: background 0.3s, transform 0.3s !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--gold-light) !important;
+            transform: translateY(-1px);
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 28px;
+            height: 2px;
+            background: var(--white);
+            margin: 6px 0;
+            transition: all 0.3s;
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: linear-gradient(135deg, var(--wine-dark) 0%, var(--wine) 50%, #2C1215 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .hero-decoration {
+            position: absolute;
+            right: -100px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 600px;
+            height: 600px;
+            border: 1px solid rgba(201, 168, 76, 0.15);
+            border-radius: 50%;
+        }
+
+        .hero-decoration::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 40px;
+            right: 40px;
+            bottom: 40px;
+            border: 1px solid rgba(201, 168, 76, 0.1);
+            border-radius: 50%;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(201, 168, 76, 0.15);
+            border: 1px solid rgba(201, 168, 76, 0.3);
+            color: var(--gold);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: var(--white);
+            margin-bottom: 24px;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero h1 em {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .hero-text {
+            font-size: 1.15rem;
+            color: rgba(255,255,255,0.75);
+            margin-bottom: 40px;
+            max-width: 560px;
+            font-weight: 300;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.6s both;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--dark);
+            padding: 16px 36px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            transition: all 0.3s;
+            border: 2px solid var(--gold);
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        .btn-primary:hover {
+            background: var(--gold-light);
+            border-color: var(--gold-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(201, 168, 76, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            padding: 16px 36px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            transition: all 0.3s;
+            border: 2px solid rgba(255,255,255,0.3);
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 48px;
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            animation: fadeInUp 0.8s ease 0.8s both;
+        }
+
+        .stat-item h3 {
+            font-size: 2.2rem;
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .stat-item p {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+        /* ========== PROBLEMA / DOR ========== */
+        .problema {
+            padding: 100px 0;
+            background: var(--white);
+        }
+
+        .section-label {
+            display: inline-block;
+            color: var(--wine);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 20px;
+        }
+
+        .section-title em {
+            color: var(--wine);
+            font-style: italic;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--gray);
+            max-width: 600px;
+            font-weight: 300;
+        }
+
+        .problema-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-top: 60px;
+        }
+
+        .problema-card {
+            padding: 40px 32px;
+            border-radius: 8px;
+            background: var(--cream);
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .problema-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 0;
+            background: var(--wine);
+            transition: height 0.4s ease;
+        }
+
+        .problema-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+        }
+
+        .problema-card:hover::before {
+            height: 100%;
+        }
+
+        .problema-icon {
+            width: 56px;
+            height: 56px;
+            background: rgba(114, 47, 55, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            font-size: 1.4rem;
+            color: var(--wine);
+        }
+
+        .problema-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            color: var(--dark);
+        }
+
+        .problema-card p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* ========== SERVIÇOS ========== */
+        .servicos {
+            padding: 100px 0;
+            background: var(--cream);
+        }
+
+        .servicos-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .servicos-header .section-subtitle {
+            margin: 0 auto;
+        }
+
+        .servicos-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+        }
+
+        .servico-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 48px 40px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .servico-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+        }
+
+        .servico-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: rgba(114, 47, 55, 0.08);
+            font-weight: 700;
+            position: absolute;
+            top: 16px;
+            right: 24px;
+        }
+
+        .servico-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--wine), var(--wine-light));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            color: var(--white);
+            font-size: 1.5rem;
+        }
+
+        .servico-card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 16px;
+            color: var(--dark);
+        }
+
+        .servico-card p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .servico-lista {
+            list-style: none;
+        }
+
+        .servico-lista li {
+            padding: 6px 0;
+            color: var(--gray);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .servico-lista li::before {
+            content: '✓';
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        /* ========== COMO FUNCIONA ========== */
+        .processo {
+            padding: 100px 0;
+            background: var(--dark);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .processo::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.02' fill-rule='evenodd'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .processo .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .processo-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .processo-header .section-label {
+            color: var(--gold);
+        }
+
+        .processo-header .section-title {
+            color: var(--white);
+        }
+
+        .processo-header .section-subtitle {
+            color: rgba(255,255,255,0.6);
+            margin: 0 auto;
+        }
+
+        .processo-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            position: relative;
+        }
+
+        .processo-steps::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 15%;
+            right: 15%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--wine), var(--gold), var(--wine));
+            opacity: 0.3;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--wine), var(--wine-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--gold);
+            border: 3px solid rgba(201, 168, 76, 0.3);
+            position: relative;
+            z-index: 2;
+        }
+
+        .step h3 {
+            font-size: 1.15rem;
+            margin-bottom: 12px;
+            color: var(--white);
+        }
+
+        .step p {
+            color: rgba(255,255,255,0.55);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        /* ========== PARA QUEM ========== */
+        .para-quem {
+            padding: 100px 0;
+            background: var(--white);
+        }
+
+        .para-quem-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .para-quem-visual {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .pq-card {
+            background: var(--cream);
+            border-radius: 12px;
+            padding: 32px 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .pq-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border-color: var(--gold);
+        }
+
+        .pq-card:nth-child(2) {
+            margin-top: 32px;
+        }
+
+        .pq-card:nth-child(3) {
+            margin-top: -32px;
+        }
+
+        .pq-card i {
+            font-size: 2rem;
+            color: var(--wine);
+            margin-bottom: 16px;
+        }
+
+        .pq-card h4 {
+            font-size: 1rem;
+            color: var(--dark);
+            font-family: 'Raleway', sans-serif;
+            font-weight: 600;
+        }
+
+        .para-quem-text .section-title {
+            margin-bottom: 24px;
+        }
+
+        .para-quem-text p {
+            color: var(--gray);
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .check-list {
+            list-style: none;
+            margin-top: 32px;
+        }
+
+        .check-list li {
+            padding: 10px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            color: var(--dark);
+            font-size: 0.95rem;
+        }
+
+        .check-list li i {
+            color: var(--gold);
+            margin-top: 4px;
+            font-size: 1rem;
+        }
+
+        /* ========== DEPOIMENTOS ========== */
+        .depoimentos {
+            padding: 100px 0;
+            background: var(--cream);
+        }
+
+        .depoimentos-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .depoimentos-header .section-subtitle {
+            margin: 0 auto;
+        }
+
+        .depoimentos-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .depoimento-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 40px 32px;
+            position: relative;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .depoimento-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+        }
+
+        .depoimento-quote {
+            font-size: 3rem;
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+            line-height: 1;
+            margin-bottom: 16px;
+        }
+
+        .depoimento-card p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.8;
+            font-style: italic;
+            margin-bottom: 24px;
+        }
+
+        .depoimento-author {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .depoimento-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--wine), var(--wine-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .depoimento-info h4 {
+            font-family: 'Raleway', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .depoimento-info span {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        /* ========== CTA FINAL ========== */
+        .cta-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--wine-dark) 0%, var(--wine) 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(201, 168, 76, 0.08) 0%, transparent 50%);
+        }
+
+        .cta-section .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-section .section-label {
+            color: var(--gold);
+        }
+
+        .cta-section .section-title {
+            color: var(--white);
+            font-size: 2.8rem;
+            max-width: 700px;
+            margin: 0 auto 20px;
+        }
+
+        .cta-section .section-subtitle {
+            color: rgba(255,255,255,0.7);
+            margin: 0 auto 40px;
+            max-width: 500px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: var(--white);
+            padding: 18px 40px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-whatsapp:hover {
+            background: #20BA5A;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.3);
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            background: var(--dark);
+            padding: 60px 0 30px;
+            color: rgba(255,255,255,0.6);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 60px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 16px;
+            display: inline-block;
+        }
+
+        .footer-brand p {
+            font-size: 0.9rem;
+            line-height: 1.8;
+            max-width: 320px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255,255,255,0.6);
+            transition: all 0.3s;
+        }
+
+        .footer-social a:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        .footer-col h4 {
+            color: var(--white);
+            font-family: 'Raleway', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a {
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--gold);
+        }
+
+        .footer-col ul li i {
+            width: 20px;
+            color: var(--gold);
+            margin-right: 8px;
+        }
+
+        .footer-bottom {
+            padding-top: 30px;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        /* ========== FLOATING WHATSAPP ========== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s;
+            z-index: 999;
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.5);
+        }
+
+        /* ========== ANIMATIONS ========== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .problema-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .processo-steps {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 40px;
+            }
+
+            .processo-steps::before {
+                display: none;
+            }
+
+            .para-quem-content {
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                background: rgba(26, 26, 26, 0.98);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 24px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                font-size: 1.2rem;
+            }
+
+            .menu-toggle {
+                display: block;
+                z-index: 1001;
+            }
+
+            .menu-toggle.active span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+
+            .menu-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .menu-toggle.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -6px);
+            }
+
+            .hero {
+                min-height: auto;
+                padding: 140px 0 80px;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-stats {
+                gap: 24px;
+                flex-wrap: wrap;
+            }
+
+            .stat-item h3 {
+                font-size: 1.8rem;
+            }
+
+            .hero-decoration {
+                display: none;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .problema-grid,
+            .servicos-grid,
+            .depoimentos-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .processo-steps {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .para-quem-content {
+                grid-template-columns: 1fr;
+            }
+
+            .para-quem-visual {
+                order: 2;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .cta-section .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn-primary, .btn-secondary, .btn-whatsapp {
+                text-align: center;
+                justify-content: center;
+                width: 100%;
+            }
+
+            .para-quem-visual {
+                grid-template-columns: 1fr;
+            }
+
+            .pq-card:nth-child(2),
+            .pq-card:nth-child(3) {
+                margin-top: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== NAVBAR ========== -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#" class="logo">Terroir <span>Negócios</span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#problemas">Desafios</a></li>
+                <li><a href="#servicos">Serviços</a></li>
+                <li><a href="#processo">Processo</a></li>
+                <li><a href="#para-quem">Para Quem</a></li>
+                <li><a href="#depoimentos">Resultados</a></li>
+                <li><a href="#contato" class="nav-cta">Fale Conosco</a></li>
+            </ul>
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ========== HERO ========== -->
+    <section class="hero" id="hero">
+        <div class="hero-decoration"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">Consultoria Especializada</div>
+                <h1>Transforme o vinho em <em>lucro real</em> no seu negócio</h1>
+                <p class="hero-text">Ajudamos supermercados, bares, restaurantes, adegas e empórios a construírem uma operação de vinhos estratégica, rentável e que encanta clientes.</p>
+                <div class="hero-buttons">
+                    <a href="https://wa.me/5527997933537?text=Olá!%20Vim%20pelo%20site%20da%20Terroir%20Negócios%20e%20gostaria%20de%20saber%20mais%20sobre%20a%20consultoria." class="btn-primary">Agende uma conversa</a>
+                    <a href="#servicos" class="btn-secondary">Conheça os serviços</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <h3>R$ 35M+</h3>
+                        <p>Em receita gerada</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>30%</h3>
+                        <p>Aumento médio em margem</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>10+</h3>
+                        <p>Anos de experiência</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PROBLEMAS / DORES ========== -->
+    <section class="problema" id="problemas">
+        <div class="container">
+            <span class="section-label">O Desafio</span>
+            <h2 class="section-title">O vinho está no seu negócio, mas o <em>lucro não aparece?</em></h2>
+            <p class="section-subtitle">Se você se identifica com algum desses cenários, a Terroir Negócios pode transformar sua operação.</p>
+
+            <div class="problema-grid">
+                <div class="problema-card fade-in">
+                    <div class="problema-icon"><i class="fas fa-wine-bottle"></i></div>
+                    <h3>Estoque parado</h3>
+                    <p>Rótulos encalhados na prateleira, capital imobilizado e sem giro. Você compra vinhos que não vendem e não sabe como resolver.</p>
+                </div>
+                <div class="problema-card fade-in">
+                    <div class="problema-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Margem apertada</h3>
+                    <p>Precificação feita no "feeling", sem estratégia. Você vende vinho mas a margem de lucro não compensa o esforço investido.</p>
+                </div>
+                <div class="problema-card fade-in">
+                    <div class="problema-icon"><i class="fas fa-users"></i></div>
+                    <h3>Equipe despreparada</h3>
+                    <p>Seus vendedores não sabem indicar um vinho com confiança. O cliente pergunta e ninguém sabe responder com propriedade.</p>
+                </div>
+                <div class="problema-card fade-in">
+                    <div class="problema-icon"><i class="fas fa-clipboard-list"></i></div>
+                    <h3>Carta de vinhos genérica</h3>
+                    <p>Uma carta de vinhos sem identidade, que não conversa com seu público e não estimula o consumo ou aumenta o ticket médio.</p>
+                </div>
+                <div class="problema-card fade-in">
+                    <div class="problema-icon"><i class="fas fa-store"></i></div>
+                    <h3>Layout sem estratégia</h3>
+                    <p>Os vinhos estão expostos de qualquer jeito. Sem organização visual que guie o cliente e favoreça a compra por impulso.</p>
+                </div>
+                <div class="problema-card fade-in">
+                    <div class="problema-icon"><i class="fas fa-question-circle"></i></div>
+                    <h3>Sem diferencial competitivo</h3>
+                    <p>Você oferece os mesmos rótulos que todo mundo, da mesma forma. Seu cliente não tem motivo para escolher você em vez do concorrente.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SERVIÇOS ========== -->
+    <section class="servicos" id="servicos">
+        <div class="container">
+            <div class="servicos-header">
+                <span class="section-label">Nossos Serviços</span>
+                <h2 class="section-title">Soluções sob medida para <em>cada tipo de negócio</em></h2>
+                <p class="section-subtitle">Cada consultoria é personalizada para a realidade do seu estabelecimento, mercado e público.</p>
+            </div>
+
+            <div class="servicos-grid">
+                <div class="servico-card fade-in">
+                    <span class="servico-number">01</span>
+                    <div class="servico-icon"><i class="fas fa-bullseye"></i></div>
+                    <h3>Diagnóstico Estratégico</h3>
+                    <p>Análise completa da sua operação de vinhos: mix de produtos, precificação, giro de estoque, exposição e posicionamento.</p>
+                    <ul class="servico-lista">
+                        <li>Análise do mix atual de produtos</li>
+                        <li>Avaliação de precificação e margens</li>
+                        <li>Mapeamento do perfil do cliente</li>
+                        <li>Relatório com plano de ação</li>
+                    </ul>
+                </div>
+                <div class="servico-card fade-in">
+                    <span class="servico-number">02</span>
+                    <div class="servico-icon"><i class="fas fa-glass-cheers"></i></div>
+                    <h3>Curadoria & Carta de Vinhos</h3>
+                    <p>Montagem estratégica do portfólio ideal para o seu negócio, com rótulos que vendem e encantam seus clientes.</p>
+                    <ul class="servico-lista">
+                        <li>Seleção de rótulos por perfil de público</li>
+                        <li>Carta de vinhos com identidade visual</li>
+                        <li>Estratégia de harmonização com cardápio</li>
+                        <li>Mix por faixa de preço e ocasião</li>
+                    </ul>
+                </div>
+                <div class="servico-card fade-in">
+                    <span class="servico-number">03</span>
+                    <div class="servico-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h3>Treinamento de Equipe</h3>
+                    <p>Capacitação prática para que seu time venda vinho com segurança, aumente o ticket médio e fidelize clientes.</p>
+                    <ul class="servico-lista">
+                        <li>Fundamentos do mundo do vinho</li>
+                        <li>Técnicas de venda consultiva</li>
+                        <li>Harmonização na prática</li>
+                        <li>Atendimento e experiência do cliente</li>
+                    </ul>
+                </div>
+                <div class="servico-card fade-in">
+                    <span class="servico-number">04</span>
+                    <div class="servico-icon"><i class="fas fa-store"></i></div>
+                    <h3>Layout & Experiência de Compra</h3>
+                    <p>Projeto de exposição e ambientação que transforma a seção de vinhos em um ponto de atração e conversão de vendas.</p>
+                    <ul class="servico-lista">
+                        <li>Projeto de layout da seção/adega</li>
+                        <li>Visual merchandising para vinhos</li>
+                        <li>Sinalização e comunicação visual</li>
+                        <li>Estratégia de cross-selling</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== COMO FUNCIONA ========== -->
+    <section class="processo" id="processo">
+        <div class="container">
+            <div class="processo-header">
+                <span class="section-label">Como Funciona</span>
+                <h2 class="section-title">Do diagnóstico ao <em>resultado</em></h2>
+                <p class="section-subtitle">Um processo claro e objetivo para transformar sua operação de vinhos.</p>
+            </div>
+
+            <div class="processo-steps">
+                <div class="step fade-in">
+                    <div class="step-number">1</div>
+                    <h3>Conversa Inicial</h3>
+                    <p>Entendemos seu negócio, seus desafios e seus objetivos com a categoria de vinhos.</p>
+                </div>
+                <div class="step fade-in">
+                    <div class="step-number">2</div>
+                    <h3>Diagnóstico</h3>
+                    <p>Analisamos in loco sua operação, dados de venda, mix, equipe e experiência do cliente.</p>
+                </div>
+                <div class="step fade-in">
+                    <div class="step-number">3</div>
+                    <h3>Plano de Ação</h3>
+                    <p>Entregamos um plano personalizado com ações práticas, cronograma e metas de resultado.</p>
+                </div>
+                <div class="step fade-in">
+                    <div class="step-number">4</div>
+                    <h3>Acompanhamento</h3>
+                    <p>Implementamos juntos e acompanhamos os indicadores para garantir resultados reais.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PARA QUEM ========== -->
+    <section class="para-quem" id="para-quem">
+        <div class="container">
+            <div class="para-quem-content">
+                <div class="para-quem-visual fade-in">
+                    <div class="pq-card">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h4>Supermercados</h4>
+                    </div>
+                    <div class="pq-card">
+                        <i class="fas fa-utensils"></i>
+                        <h4>Restaurantes</h4>
+                    </div>
+                    <div class="pq-card">
+                        <i class="fas fa-cocktail"></i>
+                        <h4>Bares</h4>
+                    </div>
+                    <div class="pq-card">
+                        <i class="fas fa-wine-glass-alt"></i>
+                        <h4>Adegas</h4>
+                    </div>
+                    <div class="pq-card">
+                        <i class="fas fa-cheese"></i>
+                        <h4>Empórios</h4>
+                    </div>
+                    <div class="pq-card">
+                        <i class="fas fa-hotel"></i>
+                        <h4>Hotéis</h4>
+                    </div>
+                </div>
+                <div class="para-quem-text fade-in">
+                    <span class="section-label">Para Quem</span>
+                    <h2 class="section-title">Feito para quem quer <em>vender mais</em> e melhor</h2>
+                    <p>Nossa consultoria é voltada para estabelecimentos que já trabalham ou querem trabalhar com vinhos, mas sentem que ainda não exploram todo o potencial dessa categoria.</p>
+                    <ul class="check-list">
+                        <li><i class="fas fa-check-circle"></i> Donos de negócios que querem aumentar a rentabilidade com vinhos</li>
+                        <li><i class="fas fa-check-circle"></i> Gerentes que precisam melhorar o giro e a margem da categoria</li>
+                        <li><i class="fas fa-check-circle"></i> Empreendedores que vão abrir um negócio e querem começar certo</li>
+                        <li><i class="fas fa-check-circle"></i> Estabelecimentos que querem se diferenciar pela experiência com vinho</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== DEPOIMENTOS ========== -->
+    <section class="depoimentos" id="depoimentos">
+        <div class="container">
+            <div class="depoimentos-header">
+                <span class="section-label">Resultados Reais</span>
+                <h2 class="section-title">O que dizem nossos <em>clientes</em></h2>
+                <p class="section-subtitle">Histórias de transformação de quem confiou na Terroir Negócios.</p>
+            </div>
+
+            <div class="depoimentos-grid">
+                <div class="depoimento-card fade-in">
+                    <div class="depoimento-quote">"</div>
+                    <p>Em 3 meses, nosso faturamento com vinhos cresceu 45%. A equipe agora vende com confiança e os clientes percebem a diferença no atendimento.</p>
+                    <div class="depoimento-author">
+                        <div class="depoimento-avatar">RM</div>
+                        <div class="depoimento-info">
+                            <h4>Ricardo M.</h4>
+                            <span>Dono de Restaurante — ES</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="depoimento-card fade-in">
+                    <div class="depoimento-quote">"</div>
+                    <p>A consultoria reorganizou toda nossa seção de vinhos. Reduzimos o estoque parado em 60% e aumentamos o ticket médio. Investimento que se pagou no primeiro mês.</p>
+                    <div class="depoimento-author">
+                        <div class="depoimento-avatar">AL</div>
+                        <div class="depoimento-info">
+                            <h4>Ana Luiza S.</h4>
+                            <span>Gerente de Supermercado — ES</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="depoimento-card fade-in">
+                    <div class="depoimento-quote">"</div>
+                    <p>Abri minha adega com o suporte da Terroir Negócios. Desde a curadoria dos rótulos até o layout da loja. Começamos vendendo muito acima da projeção.</p>
+                    <div class="depoimento-author">
+                        <div class="depoimento-avatar">PF</div>
+                        <div class="depoimento-info">
+                            <h4>Paulo F.</h4>
+                            <span>Proprietário de Adega — RJ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CTA FINAL ========== -->
+    <section class="cta-section" id="contato">
+        <div class="container">
+            <span class="section-label">Comece Agora</span>
+            <h2 class="section-title">Pronto para fazer o vinho <em>trabalhar a favor</em> do seu negócio?</h2>
+            <p class="section-subtitle">Agende uma conversa sem compromisso. Vamos entender seu cenário e mostrar como podemos ajudar.</p>
+            <div class="cta-buttons">
+                <a href="https://wa.me/5527997933537?text=Olá!%20Vim%20pelo%20site%20da%20Terroir%20Negócios%20e%20gostaria%20de%20saber%20mais%20sobre%20a%20consultoria." class="btn-whatsapp" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Falar pelo WhatsApp
+                </a>
+                <a href="mailto:sarti@terroirnegocios.com.br" class="btn-secondary" style="border-color: rgba(255,255,255,0.3); color: white;">
+                    <i class="fas fa-envelope"></i>&nbsp; Enviar E-mail
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="#" class="logo">Terroir <span>Negócios</span></a>
+                    <p>Consultoria especializada em transformar a categoria de vinhos em um pilar de rentabilidade para o seu negócio.</p>
+                    <div class="footer-social">
+                        <a href="https://www.instagram.com/augustosarti" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com/in/augusto-sarti-942273115" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Navegação</h4>
+                    <ul>
+                        <li><a href="#problemas">Desafios</a></li>
+                        <li><a href="#servicos">Serviços</a></li>
+                        <li><a href="#processo">Como Funciona</a></li>
+                        <li><a href="#para-quem">Para Quem</a></li>
+                        <li><a href="#depoimentos">Resultados</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contato</h4>
+                    <ul>
+                        <li><a href="https://wa.me/5527997933537" target="_blank"><i class="fab fa-whatsapp"></i> (27) 99793-3537</a></li>
+                        <li><a href="mailto:sarti@terroirnegocios.com.br"><i class="fas fa-envelope"></i> sarti@terroir negocios.com.br</a></li>
+                        <li><a href="https://www.instagram.com/augustosarti" target="_blank"><i class="fab fa-instagram"></i> @augustosarti</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Terroir Negócios. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== WHATSAPP FLUTUANTE ========== -->
+    <a href="https://wa.me/5527997933537?text=Olá!%20Vim%20pelo%20site%20da%20Terroir%20Negócios%20e%20gostaria%20de%20saber%20mais%20sobre%20a%20consultoria." class="whatsapp-float" aria-label="Fale conosco pelo WhatsApp" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu on link click
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offset = 80;
+                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Fade-in on scroll (Intersection Observer)
+        const fadeElements = document.querySelectorAll('.fade-in');
+
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        fadeElements.forEach(el => observer.observe(el));
+
+        // Counter animation for hero stats
+        function animateValue(element, start, end, duration, prefix, suffix) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const easeOut = 1 - Math.pow(1 - progress, 3);
+                const current = Math.floor(easeOut * (end - start) + start);
+                element.innerText = prefix + current + suffix;
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // Trigger counter animation when hero stats are visible
+        let statsAnimated = false;
+        const heroObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !statsAnimated) {
+                    statsAnimated = true;
+                    const stats = document.querySelectorAll('.stat-item h3');
+                    // R$ 35M+
+                    animateValue(stats[0], 0, 35, 2000, 'R$ ', 'M+');
+                    // 30%
+                    animateValue(stats[1], 0, 30, 2000, '', '%');
+                    // 10+
+                    animateValue(stats[2], 0, 10, 1500, '', '+');
+                    heroObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const heroStats = document.querySelector('.hero-stats');
+        if (heroStats) heroObserver.observe(heroStats);
+    </script>
+</body>
+</html>
